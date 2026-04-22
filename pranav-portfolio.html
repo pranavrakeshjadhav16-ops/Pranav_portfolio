@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pranav Rakesh Jadhav | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #000000;
+    --dark: #050f05;
+    --green: #00ff41;
+    --green2: #00cc33;
+    --green-dim: #004d14;
+    --green-glow: rgba(0,255,65,0.35);
+    --cyan: #00f5ff;
+    --gold: #ffd700;
+    --pink: #ff2d78;
+    --orange: #ff8c00;
+    --purple: #bf5fff;
+    --white: #e8ffe8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--black);
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(0,255,65,0.07) 0%, transparent 45%),
+      radial-gradient(ellipse at 80% 80%, rgba(0,245,255,0.05) 0%, transparent 45%),
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(0,255,65,0.025) 60px, rgba(0,255,65,0.025) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(0,255,65,0.025) 60px, rgba(0,255,65,0.025) 61px);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* SCANLINE overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px);
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* MATRIX RAIN CANVAS */
+  #matrix-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0.07;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 500;
+    background: rgba(0,0,0,0.85);
+    border-bottom: 1px solid var(--green2);
+    box-shadow: 0 0 20px rgba(0,255,65,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 2.5rem;
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--green);
+    text-shadow: 0 0 12px var(--green);
+    letter-spacing: 3px;
+  }
+  .nav-links { display: flex; gap: 1.8rem; }
+  .nav-links a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--green2);
+    text-decoration: none;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    padding: 0.2rem 0;
+    border-bottom: 1px solid transparent;
+  }
+  .nav-links a:hover { color: var(--cyan); border-color: var(--cyan); text-shadow: 0 0 8px var(--cyan); }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+  }
+
+  .hero-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--green);
+    border: 1px solid var(--green);
+    padding: 0.35rem 1.2rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    animation: pulse-border 2s ease infinite;
+  }
+
+  @keyframes pulse-border {
+    0%,100% { box-shadow: 0 0 6px var(--green-glow); }
+    50% { box-shadow: 0 0 18px var(--green-glow), inset 0 0 8px rgba(0,255,65,0.1); }
+  }
+
+  .hero-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.4rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+  }
+  .hero-name .first { color: var(--green); text-shadow: 0 0 30px var(--green), 0 0 60px rgba(0,255,65,0.3); }
+  .hero-name .last {
+    background: linear-gradient(90deg, var(--cyan), var(--gold), var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: hue-shift 4s linear infinite;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+  }
+  @keyframes hue-shift { 0%{filter:hue-rotate(0deg) drop-shadow(0 0 10px rgba(255,255,255,0.3))} 100%{filter:hue-rotate(360deg) drop-shadow(0 0 10px rgba(255,255,255,0.3))} }
+
+  .hero-fullname {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    color: rgba(0,255,65,0.6);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .hero-tagline {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--white);
+    max-width: 560px;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+  }
+  .hero-tagline .highlight-cyan { color: var(--cyan); text-shadow: 0 0 10px var(--cyan); }
+  .hero-tagline .highlight-gold { color: var(--gold); text-shadow: 0 0 10px var(--gold); }
+  .hero-tagline .highlight-pink { color: var(--pink); text-shadow: 0 0 10px var(--pink); }
+
+  .hero-cta-row { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .cta-btn {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.8rem 2rem;
+    border: 2px solid;
+    text-decoration: none;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-btn.primary { border-color: var(--green); color: var(--black); background: var(--green); box-shadow: 0 0 20px var(--green-glow); }
+  .cta-btn.primary:hover { background: transparent; color: var(--green); }
+  .cta-btn.secondary { border-color: var(--cyan); color: var(--cyan); background: transparent; }
+  .cta-btn.secondary:hover { background: var(--cyan); color: var(--black); box-shadow: 0 0 20px rgba(0,245,255,0.4); }
+
+  .scroll-indicator {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    font-family: 'Share Tech Mono', monospace; font-size: 0.6rem; color: var(--green-dim);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    animation: bounce 2s ease infinite;
+  }
+  .scroll-indicator .arrow { font-size: 1.2rem; color: var(--green); }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* ===== SECTION TITLES ===== */
+  .sec-wrap { max-width: 900px; margin: 0 auto; padding: 5rem 2rem; }
+
+  .sec-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+  .sec-title.green { color: var(--green); text-shadow: 0 0 20px var(--green); }
+  .sec-title.cyan { color: var(--cyan); text-shadow: 0 0 20px var(--cyan); }
+  .sec-title.gold { color: var(--gold); text-shadow: 0 0 20px var(--gold); }
+  .sec-title.pink { color: var(--pink); text-shadow: 0 0 20px var(--pink); }
+
+  .sec-line {
+    height: 2px;
+    background: linear-gradient(90deg, var(--green), var(--cyan), var(--pink), transparent);
+    margin-bottom: 2.5rem;
+    border-radius: 2px;
+    animation: glow-line 3s ease infinite;
+  }
+  @keyframes glow-line { 0%,100%{box-shadow:0 0 6px rgba(0,255,65,0.4)} 50%{box-shadow:0 0 16px rgba(0,255,65,0.8),0 0 30px rgba(0,245,255,0.3)} }
+
+  /* ===== ABOUT ===== */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  @media(max-width:600px){ .about-grid { grid-template-columns: 1fr; } }
+
+  .about-card {
+    border: 1px solid var(--green-dim);
+    background: rgba(0,255,65,0.03);
+    padding: 1.5rem;
+    border-radius: 4px;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .about-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--green), transparent);
+  }
+  .about-card:hover { border-color: var(--green); box-shadow: 0 0 20px rgba(0,255,65,0.15); transform: translateY(-3px); }
+  .about-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--green);
+    margin-bottom: 0.8rem;
+  }
+  .about-card p { font-size: 1rem; font-weight: 500; color: rgba(232,255,232,0.85); line-height: 1.7; }
+
+  /* ===== SKILLS ===== */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+
+  .skill-card {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: inherit;
+    filter: blur(20px);
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: -1;
+  }
+  .skill-card:hover::before { opacity: 1; }
+  .skill-card:hover { transform: translateY(-5px) scale(1.02); }
+
+  .skill-card.cricket {
+    border-color: var(--green);
+    background: rgba(0,255,65,0.05);
+    box-shadow: inset 0 0 30px rgba(0,255,65,0.05);
+  }
+  .skill-card.cricket:hover { box-shadow: 0 0 30px rgba(0,255,65,0.3), inset 0 0 30px rgba(0,255,65,0.1); }
+
+  .skill-card.music {
+    border-color: var(--gold);
+    background: rgba(255,215,0,0.05);
+  }
+  .skill-card.music:hover { box-shadow: 0 0 30px rgba(255,215,0,0.3), inset 0 0 30px rgba(255,215,0,0.08); }
+
+  .skill-card.football {
+    border-color: var(--pink);
+    background: rgba(255,45,120,0.05);
+  }
+  .skill-card.football:hover { box-shadow: 0 0 30px rgba(255,45,120,0.3), inset 0 0 30px rgba(255,45,120,0.08); }
+
+  .skill-icon { font-size: 3rem; margin-bottom: 0.8rem; display: block; animation: float 3s ease-in-out infinite; }
+  .skill-card.music .skill-icon { animation-delay: 0.5s; }
+  .skill-card.football .skill-icon { animation-delay: 1s; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  .skill-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+  }
+  .skill-card.cricket .skill-name { color: var(--green); text-shadow: 0 0 10px var(--green); }
+  .skill-card.music .skill-name { color: var(--gold); text-shadow: 0 0 10px var(--gold); }
+  .skill-card.football .skill-name { color: var(--pink); text-shadow: 0 0 10px var(--pink); }
+
+  .skill-desc { font-size: 0.9rem; color: rgba(232,255,232,0.7); font-weight: 500; line-height: 1.5; }
+
+  .skill-badge {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+  }
+  .skill-card.cricket .skill-badge { background: rgba(0,255,65,0.15); color: var(--green); border: 1px solid rgba(0,255,65,0.3); }
+  .skill-card.music .skill-badge { background: rgba(255,215,0,0.15); color: var(--gold); border: 1px solid rgba(255,215,0,0.3); }
+  .skill-card.football .skill-badge { background: rgba(255,45,120,0.15); color: var(--pink); border: 1px solid rgba(255,45,120,0.3); }
+
+  /* ===== ACHIEVEMENT ===== */
+  .achievement-showcase {
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    background: radial-gradient(ellipse at center, rgba(255,215,0,0.07) 0%, transparent 70%);
+    box-shadow: 0 0 40px rgba(255,215,0,0.15), inset 0 0 40px rgba(255,215,0,0.05);
+    animation: achievement-glow 3s ease infinite;
+  }
+  @keyframes achievement-glow {
+    0%,100%{box-shadow:0 0 40px rgba(255,215,0,0.15),inset 0 0 40px rgba(255,215,0,0.05)}
+    50%{box-shadow:0 0 60px rgba(255,215,0,0.3),inset 0 0 60px rgba(255,215,0,0.1)}
+  }
+
+  .achievement-showcase::before,
+  .achievement-showcase::after {
+    content: '★';
+    position: absolute;
+    font-size: 1.5rem;
+    color: var(--gold);
+    opacity: 0.4;
+  }
+  .achievement-showcase::before { top: 1rem; left: 1.5rem; }
+  .achievement-showcase::after { bottom: 1rem; right: 1.5rem; }
+
+  .ach-icon { font-size: 5rem; display: block; margin-bottom: 1rem; animation: float 3s ease-in-out infinite; }
+
+  .ach-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1rem, 3vw, 1.6rem);
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-shadow: 0 0 20px var(--gold), 0 0 40px rgba(255,215,0,0.3);
+    margin-bottom: 0.5rem;
+  }
+
+  .ach-score {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 900;
+    line-height: 1;
+    margin: 1rem 0;
+  }
+  .ach-score .num {
+    background: linear-gradient(135deg, var(--gold), var(--orange), #ff6b00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 15px rgba(255,215,0,0.5));
+  }
+  .ach-score .denom { color: rgba(255,215,0,0.4); font-size: 0.5em; }
+
+  .ach-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,215,0,0.7);
+  }
+
+  .ach-desc {
+    margin-top: 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgba(232,255,232,0.8);
+    max-width: 400px;
+    margin-left: auto; margin-right: auto;
+    line-height: 1.6;
+  }
+
+  /* ===== DSO BANNER ===== */
+  .dso-banner {
+    border: 1px solid var(--purple);
+    background: linear-gradient(135deg, rgba(191,95,255,0.05) 0%, rgba(0,245,255,0.05) 100%);
+    border-radius: 6px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .dso-icon { font-size: 3.5rem; flex-shrink: 0; }
+  .dso-text h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    color: var(--purple);
+    text-shadow: 0 0 12px var(--purple);
+    margin-bottom: 0.4rem;
+    letter-spacing: 2px;
+  }
+  .dso-text p { font-size: 0.95rem; color: rgba(232,255,232,0.75); line-height: 1.6; }
+
+  /* ===== CONTACT ===== */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media(max-width:500px){ .contact-grid { grid-template-columns: 1fr; } }
+
+  .contact-card {
+    border: 1px solid var(--cyan);
+    background: rgba(0,245,255,0.04);
+    border-radius: 6px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    transition: all 0.25s;
+  }
+  .contact-card:hover { box-shadow: 0 0 20px rgba(0,245,255,0.2); transform: translateX(4px); }
+  .contact-card .c-icon { font-size: 2rem; flex-shrink: 0; }
+  .contact-card .c-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 0.25rem;
+  }
+  .contact-card .c-value {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    position: relative;
+    z-index: 1;
+    padding: 3rem 2rem;
+    text-align: center;
+    /* GREEN BOLD LINES ALL AROUND */
+    border: 4px solid var(--green);
+    margin: 2rem;
+    border-radius: 4px;
+    background: rgba(0,255,65,0.03);
+    box-shadow:
+      0 0 20px var(--green-glow),
+      0 0 50px rgba(0,255,65,0.1),
+      inset 0 0 30px rgba(0,255,65,0.05);
+    animation: footer-glow 2.5s ease-in-out infinite;
+  }
+  @keyframes footer-glow {
+    0%,100%{box-shadow:0 0 20px var(--green-glow),0 0 50px rgba(0,255,65,0.1),inset 0 0 30px rgba(0,255,65,0.05)}
+    50%{box-shadow:0 0 40px rgba(0,255,65,0.6),0 0 80px rgba(0,255,65,0.2),inset 0 0 40px rgba(0,255,65,0.08)}
+  }
+
+  /* corner decorations */
+  footer::before, footer::after {
+    content: '◈';
+    position: absolute;
+    color: var(--green);
+    font-size: 1.2rem;
+    text-shadow: 0 0 10px var(--green);
+  }
+  footer::before { top: -0.7rem; left: -0.7rem; }
+  footer::after { bottom: -0.7rem; right: -0.7rem; }
+
+  .footer-thanks {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    font-weight: 900;
+    letter-spacing: 3px;
+    /* High contrast text on dark bg */
+    color: var(--black);
+    background: var(--green);
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    border-radius: 2px;
+    text-shadow: none;
+    box-shadow: 0 0 20px var(--green-glow);
+    margin-bottom: 1rem;
+  }
+
+  .footer-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--green);
+    text-shadow: 0 0 10px var(--green);
+    margin-top: 0.8rem;
+  }
+
+  .footer-copy {
+    margin-top: 1.5rem;
+    font-size: 0.7rem;
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--green-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .rainbow-text {
+    background: linear-gradient(90deg, var(--green), var(--cyan), var(--gold), var(--pink), var(--purple), var(--green));
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: rainbow-flow 4s linear infinite;
+  }
+  @keyframes rainbow-flow { 0%{background-position:0%} 100%{background-position:200%} }
+
+  /* GLITCH effect on name hover */
+  .hero-name:hover .first {
+    animation: glitch 0.4s steps(2) infinite;
+  }
+  @keyframes glitch {
+    0%{text-shadow:0 0 30px var(--green),0 0 60px rgba(0,255,65,0.3),3px 0 var(--cyan),-3px 0 var(--pink)}
+    50%{text-shadow:0 0 30px var(--green),-3px 0 var(--cyan),3px 0 var(--pink)}
+    100%{text-shadow:0 0 30px var(--green),0 0 60px rgba(0,255,65,0.3)}
+  }
+
+  /* Particle effect */
+  .particle { position: fixed; pointer-events: none; border-radius: 50%; z-index: 999; animation: particle-fade 1s ease forwards; }
+  @keyframes particle-fade { 0%{opacity:1;transform:scale(1)} 100%{opacity:0;transform:scale(0) translateY(-30px)} }
+
+  /* Fade-in on scroll */
+  .fade-section { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-section.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<canvas id="matrix-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">P.R.J</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">⚡ Portfolio · 2024</div>
+  <div class="hero-name">
+    <span class="first">PRANAV</span><br>
+    <span class="last">JADHAV</span>
+  </div>
+  <div class="hero-fullname">Pranav Rakesh Jadhav</div>
+  <p class="hero-tagline">
+    <span class="highlight-cyan">DSO Cricketer</span> &bull;
+    <span class="highlight-gold">Keyboard Maestro</span> &bull;
+    <span class="highlight-pink">Football Player</span>
+  </p>
+  <div class="hero-cta-row">
+    <a href="#skills" class="cta-btn primary">View Skills</a>
+    <a href="#contact" class="cta-btn secondary">Contact Me</a>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <span class="arrow">▼</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-wrap fade-section">
+    <div class="sec-title green">// ABOUT ME</div>
+    <div class="sec-line"></div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>◈ WHO I AM</h3>
+        <p>I'm Pranav Rakesh Jadhav — a passionate sportsperson, musician, and multi-talented individual. I bring the same dedication and focus to every field I pursue.</p>
+      </div>
+      <div class="about-card">
+        <h3>◈ MY PASSION</h3>
+        <p>Whether it's bowling on the pitch, striking the keys on a keyboard 🎹, or sprinting on the football field — I give it my all, every single time.</p>
+      </div>
+      <div class="about-card">
+        <h3>◈ CRICKET CAREER</h3>
+        <p>Proud <span style="color:var(--green);font-weight:700;">DSO Player</span> in cricket — representing my team at the district level with skill, strategy, and sportsman spirit.</p>
+      </div>
+      <div class="about-card">
+        <h3>◈ MY MOTTO</h3>
+        <p style="color:var(--cyan);font-weight:600;font-style:italic;">"Play hard. Practice harder. Never stop learning."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-wrap fade-section">
+    <div class="sec-title cyan">// SKILLS</div>
+    <div class="sec-line" style="background:linear-gradient(90deg,var(--cyan),var(--green),var(--pink),transparent)"></div>
+    <div class="skills-grid">
+
+      <div class="skill-card cricket">
+        <span class="skill-icon">🏏</span>
+        <div class="skill-name">CRICKET</div>
+        <div class="skill-desc">DSO-level cricketer. Strong batting technique, strategic fielding, and competitive tournament experience.</div>
+        <span class="skill-badge">DSO PLAYER</span>
+      </div>
+
+      <div class="skill-card music">
+        <span class="skill-icon">🎹</span>
+        <div class="skill-name">MUSIC</div>
+        <div class="skill-desc">Skilled keyboard player with exceptional musical theory knowledge. Scored 98/100 in music performance.</div>
+        <span class="skill-badge">KEYBOARD · 98/100</span>
+      </div>
+
+      <div class="skill-card football">
+        <span class="skill-icon">⚽</span>
+        <div class="skill-name">FOOTBALL</div>
+        <div class="skill-desc">Dynamic footballer with quick reflexes, strong teamwork, and a competitive drive on the field.</div>
+        <span class="skill-badge">ACTIVE PLAYER</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="sec-wrap fade-section">
+    <div class="sec-title gold">// ACHIEVEMENTS</div>
+    <div class="sec-line" style="background:linear-gradient(90deg,var(--gold),var(--orange),var(--pink),transparent)"></div>
+
+    <div class="achievement-showcase">
+      <span class="ach-icon">🏆</span>
+      <div class="ach-title">MUSIC EXCELLENCE AWARD</div>
+      <div class="ach-score">
+        <span class="num">98</span><span class="denom">/100</span>
+      </div>
+      <div class="ach-sub">🎹 Keyboard Performance · Outstanding Score</div>
+      <p class="ach-desc">Achieved a remarkable score of 98 out of 100 in keyboard music playing — a testament to dedication, practice, and natural musical talent.</p>
+    </div>
+
+    <div class="dso-banner">
+      <div class="dso-icon">🏅</div>
+      <div class="dso-text">
+        <h3>DSO CRICKET PLAYER</h3>
+        <p>Selected and recognized as a DSO (District Sports Organization) Cricket Player — representing talent, hard work, and competitive excellence at the district level.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-wrap fade-section">
+    <div class="sec-title pink">// CONTACT</div>
+    <div class="sec-line" style="background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan),transparent)"></div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="c-icon">👤</div>
+        <div>
+          <div class="c-label">Full Name</div>
+          <div class="c-value">Pranav Jadhav</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">📱</div>
+        <div>
+          <div class="c-label">Phone Number</div>
+          <div class="c-value">8433986966</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">🏏</div>
+        <div>
+          <div class="c-label">Sport</div>
+          <div class="c-value" style="color:var(--green)">DSO Cricket Player</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">🎹</div>
+        <div>
+          <div class="c-label">Music</div>
+          <div class="c-value" style="color:var(--gold)">Keyboard · 98/100</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-thanks">THANKS FOR VISITING MY WEBSITE!</div>
+  <p class="rainbow-text" style="font-family:'Orbitron',sans-serif; font-size:0.85rem; font-weight:700; letter-spacing:3px;">— PRANAV RAKESH JADHAV —</p>
+  <p class="footer-sub">⚡ Cricketer · Musician · Footballer ⚡</p>
+  <p class="footer-copy">© 2024 Pranav Jadhav · All Rights Reserved</p>
+</footer>
+
+<script>
+// MATRIX RAIN
+const canvas = document.getElementById('matrix-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize', () => { canvas.width=window.innerWidth; canvas.height=window.innerHeight; init(); });
+const chars = 'PRANAVJADHAVDSO0123456789クリケット音楽'.split('');
+const fontSize = 14;
+let cols, drops;
+function init() {
+  cols = Math.floor(canvas.width / fontSize);
+  drops = Array(cols).fill(1);
+}
+init();
+function drawMatrix() {
+  ctx.fillStyle = 'rgba(0,0,0,0.04)';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = '#00ff41';
+  ctx.font = fontSize + 'px Share Tech Mono, monospace';
+  drops.forEach((y, x) => {
+    const char = chars[Math.floor(Math.random() * chars.length)];
+    ctx.fillText(char, x * fontSize, y * fontSize);
+    if (y * fontSize > canvas.height && Math.random() > 0.975) drops[x] = 0;
+    drops[x]++;
+  });
+}
+setInterval(drawMatrix, 50);
+
+// SCROLL REVEAL
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-section').forEach(el => obs.observe(el));
+
+// PARTICLE CLICK EFFECT
+const colors = ['#00ff41','#00f5ff','#ffd700','#ff2d78','#bf5fff','#ff8c00'];
+document.addEventListener('click', (e) => {
+  for(let i = 0; i < 8; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 8 + 4;
+    p.style.cssText = `width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};left:${e.clientX - size/2}px;top:${e.clientY - size/2}px;box-shadow:0 0 6px currentColor;`;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1000);
+  }
+});
+</script>
+</body>
+</html>
